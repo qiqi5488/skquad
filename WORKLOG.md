@@ -4809,6 +4809,12 @@ D
 - Updated `web/src/lib/usage.ts`, `BarChart.tsx`, usage and Costs page tests and `docs/web-app-ux.md`.
 - In `web`, `npm test -- --maxWorkers=1 src/lib/usage.test.ts src/components/BarChart.test.tsx src/app/costs/page.jsdom.test.tsx src/app/dashboard/page.jsdom.test.tsx` passed all 64 tests. ESLint on changed files passed with the TypeScript 6 API because typescript-eslint rejects 7.0. `git diff --check` passed.
 
+## 2026-12-19 — Keep registered tool manifests as structured JSON (#1132)
+
+- Share manifest parsing between registration and editing. Send objects or arrays and recover JSON text previously saved as strings.
+- Updated `resourceManifest.ts`, `ResourceRegistryPanel.tsx`, `ResourceRegistryPanel.jsdom.test.tsx`, `app/settings/resources/tools/[toolId]/page.tsx`, `app/settings/resources/tools/[toolId]/page.jsdom.test.tsx` and `docs/web-app-ux.md`.
+- In `web`, `npm test -- --maxWorkers=1 'src/app/settings/resources/tools/[toolId]/page.jsdom.test.tsx' 'ResourceRegistryPanel.jsdom.test.tsx'` passed all 34 tests. ESLint passed for the changed source files with a local TypeScript 6 preload for typescript-eslint compatibility.
+
 ## 2026-12-19 — Refresh organization prompt history after saving (#1137)
 
 - Refresh organization prompt revisions after each successful save so the new revision is available to view and restore immediately.
