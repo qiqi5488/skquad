@@ -5129,3 +5129,10 @@ D
 - Commands: npm ci and npm test locally (103 pass, the real-Chromium test skips without a browser). The same suite inside the v1.66.1 base image with BROWSER_E2E_EXECUTABLE set to the image's own Chromium: all pass, 0 skipped, including the real-Chromium proxy and screenshot test. docker build of the image; in it, /usr/local/bin/chromium is chromium-1260 (Chrome for Testing 161.0.8219.4) and playwright-core is 1.66.1. Ran the image as uid 1000 with a read-only root: /healthz answers {"ok":true}.
 - Result: PR for review. pwuser stays uid 1001 in both the old and the new base (uid 1000 is the base's ubuntu user, and the usermod in the Dockerfile is a no-op); the chart runs the pod as 1000, which owns /app, so nothing changes there.
 - Next: review and merge by Sherlock, then deploy browser-service and open one browser session on the test cluster. Close #1217.
+
+## 2026-12-28 01:49 ACDT — S-520 Web: Ethan0007's bug fixes #1142–#1160 in one merge (Claude Code)
+
+- Merged 18 of Ethan0007's web bug-fix PRs unchanged: #1142–#1150, #1152–#1160 (issues #1120–#1136, #1140, #1141). Resolved only WORKLOG.md and docs/web-app-ux.md conflicts, keeping both sides.
+- Checked each PR on current main: its new or changed tests fail without the fix and pass with it (every PR, 1–6 failing tests before).
+- Held back for Ross: #1151 (adds a seconds unit to the routine interval) and #1162 (the Squads page lists squads shared with the viewer).
+- Full web suite 177 files, 2,594 tests passed in UTC and in Australia/Adelaide; `tsc --noEmit` clean; `next build` passed.
