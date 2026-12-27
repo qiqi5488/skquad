@@ -5130,13 +5130,6 @@ D
 - Result: PR for review. pwuser stays uid 1001 in both the old and the new base (uid 1000 is the base's ubuntu user, and the usermod in the Dockerfile is a no-op); the chart runs the pod as 1000, which owns /app, so nothing changes there.
 - Next: review and merge by Sherlock, then deploy browser-service and open one browser session on the test cluster. Close #1217.
 
-## 2026-12-28 01:49 ACDT — S-520 Web: Ethan0007's bug fixes #1142–#1160 in one merge (Claude Code)
-
-- Merged 18 of Ethan0007's web bug-fix PRs unchanged: #1142–#1150, #1152–#1160 (issues #1120–#1136, #1140, #1141). Resolved only WORKLOG.md and docs/web-app-ux.md conflicts, keeping both sides.
-- Checked each PR on current main: its new or changed tests fail without the fix and pass with it (every PR, 1–6 failing tests before).
-- Held back for Ross: #1151 (adds a seconds unit to the routine interval) and #1162 (the Squads page lists squads shared with the viewer).
-- Full web suite 177 files, 2,594 tests passed in UTC and in Australia/Adelaide; `tsc --noEmit` clean; `next build` passed.
-
 ## 2026-12-28 01:36 ACDT — S-519 Sonar: duplicate web_fetch / file-tools policy branch (from #1228)
 - Objective: main 053b8839 fails the gate with 1 issue from #1228 (S-459). The issue is go:S1871 in `ValidateBuiltinPolicy` (control-plane/internal/domain/builtin_tools.go): once allowPrivateNetwork was removed, the web_fetch branch and the read/write/edit/apply_patch branch had the same body, `timeoutSeconds` and `maxBytes`, both `requirePositiveInt`. Behaviour unchanged.
 - Files changed:
@@ -5145,3 +5138,10 @@ D
 - Commands: control-plane `go vet ./...`, `go test ./...`, gofmt, gocognit on internal/domain. Only control-plane changed.
 - Result: vet and tests pass. Both changed files are gofmt-clean. gofmt still flags serialization_test.go and storage_size_test.go, which were already unformatted on main. gocognit reports nothing over 15.
 - Next: PR, CI, review by Sherlock.
+
+## 2026-12-28 01:49 ACDT — S-520 Web: Ethan0007's bug fixes #1142–#1160 in one merge (Claude Code)
+
+- Merged 18 of Ethan0007's web bug-fix PRs unchanged: #1142–#1150, #1152–#1160 (issues #1120–#1136, #1140, #1141). Resolved only WORKLOG.md and docs/web-app-ux.md conflicts, keeping both sides.
+- Checked each PR on current main: its new or changed tests fail without the fix and pass with it (every PR, 1–6 failing tests before).
+- Held back for Ross: #1151 (adds a seconds unit to the routine interval) and #1162 (the Squads page lists squads shared with the viewer).
+- Full web suite 177 files, 2,594 tests passed in UTC and in Australia/Adelaide; `tsc --noEmit` clean; `next build` passed.
