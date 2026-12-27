@@ -5136,3 +5136,12 @@ D
 - Checked each PR on current main: its new or changed tests fail without the fix and pass with it (every PR, 1–6 failing tests before).
 - Held back for Ross: #1151 (adds a seconds unit to the routine interval) and #1162 (the Squads page lists squads shared with the viewer).
 - Full web suite 177 files, 2,594 tests passed in UTC and in Australia/Adelaide; `tsc --noEmit` clean; `next build` passed.
+
+## 2026-12-28 01:36 ACDT — S-519 Sonar: duplicate web_fetch / file-tools policy branch (from #1228)
+- Objective: main 053b8839 fails the gate with 1 issue from #1228 (S-459). The issue is go:S1871 in `ValidateBuiltinPolicy` (control-plane/internal/domain/builtin_tools.go): once allowPrivateNetwork was removed, the web_fetch branch and the read/write/edit/apply_patch branch had the same body, `timeoutSeconds` and `maxBytes`, both `requirePositiveInt`. Behaviour unchanged.
+- Files changed:
+  - builtin_tools.go: `BuiltinToolWebFetch` joins the file tools' case, and the separate web_fetch case is gone. The web_fetch comment (ADR-0033: private-network access is set on the web resource's grant) moves into the merged case, above the S-279 comment.
+  - builtin_tools_test.go: the new `TestWebFetchPolicyKeys` checks that web_fetch accepts `{}` and the two keys, and refuses `allowPrivateNetwork`, a zero timeout and a non-integer maxBytes. It passed on main's code before the merge and passes after it.
+- Commands: control-plane `go vet ./...`, `go test ./...`, gofmt, gocognit on internal/domain. Only control-plane changed.
+- Result: vet and tests pass. Both changed files are gofmt-clean. gofmt still flags serialization_test.go and storage_size_test.go, which were already unformatted on main. gocognit reports nothing over 15.
+- Next: PR, CI, review by Sherlock.
