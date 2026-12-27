@@ -4821,6 +4821,12 @@ D
 - Updated `docs/web-app-ux.md`, `app/squads/[id]/board/page.tsx`, `app/squads/[id]/board/reorder.jsdom.test.tsx`.
 - From `web`, `vitest run --maxWorkers=1 src/app/squads/[id]/board` passed all 18 tests. `git diff --check` passed.
 
+## 2026-12-19 — Keep the squad draft open when Escape closes the template menu
+
+- Consume Escape while the template menu is open and return focus to its trigger. Leave the surrounding dialog open with the current draft. (#1134)
+- Updated `docs/web-app-ux.md`, `app/squads/page.jsdom.test.tsx`, `components/PromptTemplatePicker.tsx`.
+- From `web`, `vitest run --maxWorkers=1 src/app/squads/page.jsdom.test.tsx` passed all 17 tests. `git diff --check` passed.
+
 ## 2026-12-19 — Refresh organization prompt history after saving (#1137)
 
 - Refresh organization prompt revisions after each successful save so the new revision is available to view and restore immediately.
