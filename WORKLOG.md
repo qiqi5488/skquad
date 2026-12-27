@@ -4827,6 +4827,12 @@ D
 - Updated `docs/web-app-ux.md`, `app/squads/page.jsdom.test.tsx`, `components/PromptTemplatePicker.tsx`.
 - From `web`, `vitest run --maxWorkers=1 src/app/squads/page.jsdom.test.tsx` passed all 17 tests. `git diff --check` passed.
 
+## 2026-12-19 — Keep older audit events reachable after empty filtered batches
+
+- Keep the pagination control when an empty batch has a next cursor. Show the final empty state only after reaching the end of the search. (#1135)
+- Updated `docs/web-app-ux.md`, `app/audit/page.jsdom.test.tsx`, `app/audit/page.tsx`.
+- From `web`, `vitest run --maxWorkers=1 src/app/audit/page.jsdom.test.tsx` passed all 14 tests. `git diff --check` passed.
+
 ## 2026-12-19 — Refresh organization prompt history after saving (#1137)
 
 - Refresh organization prompt revisions after each successful save so the new revision is available to view and restore immediately.
