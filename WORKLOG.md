@@ -4803,6 +4803,12 @@ D
 - Updated `docs/web-app-ux.md`, `app/squads/[id]/settings/page.jsdom.test.tsx`, `app/squads/[id]/settings/page.tsx`.
 - From `web`, `vitest run --maxWorkers=1 src/app/squads/[id]/settings/page.jsdom.test.tsx` passed all 26 tests. `git diff --check` passed.
 
+## 2026-12-19 — Daily cost chart identity (#1131)
+
+- Keep same-named agents in separate rows and remove their bars and rows when the grouping changes. The chart uses series IDs and a distinct key for Other.
+- Updated `web/src/lib/usage.ts`, `BarChart.tsx`, usage and Costs page tests and `docs/web-app-ux.md`.
+- In `web`, `npm test -- --maxWorkers=1 src/lib/usage.test.ts src/components/BarChart.test.tsx src/app/costs/page.jsdom.test.tsx src/app/dashboard/page.jsdom.test.tsx` passed all 64 tests. ESLint on changed files passed with the TypeScript 6 API because typescript-eslint rejects 7.0. `git diff --check` passed.
+
 ## 2026-12-19 — Refresh organization prompt history after saving (#1137)
 
 - Refresh organization prompt revisions after each successful save so the new revision is available to view and restore immediately.
