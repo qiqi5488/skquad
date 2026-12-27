@@ -234,6 +234,8 @@ The agent page is at `/squads/{id}/agents/{agentId}`.
   folder loads, the previous folder's files and actions are hidden.
 - **Memory:** a summary by source (tasks, chats, imported), search, a
   source filter, Add memories (squad owner only), and one card per memory.
+  In Add memories, choosing another file clears the previous selection
+  even if the replacement cannot be read.
   There are no review states in the UI. Delete (owner or platform admin)
   asks for a confirm that quotes the memory; the agent forgets it at once,
   and the audit log keeps the text, who deleted it and when.

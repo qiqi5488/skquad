@@ -4791,6 +4791,12 @@ D
 - Updated `web/src/lib/costs.ts`, `costCards.test.ts` and `docs/web-app-ux.md`.
 - In `web`, `npm test -- --maxWorkers=1 src/lib/costCards.test.ts src/lib/costs.test.ts src/app/costs/page.jsdom.test.tsx` passed all 38 tests. ESLint on changed files passed with the TypeScript 6 API because typescript-eslint rejects 7.0. `git diff --check` passed.
 
+## 2026-12-19 — Clear replaced memory files before parsing new input (#1128)
+
+- Discard the previous file and batch name on replacement and ignore file reads superseded by typing or a newer selection.
+- Updated `AgentMemoryPanel.tsx`, `AgentMemoryPanel.jsdom.test.tsx` and `docs/web-app-ux.md`.
+- In `web`, `npm test -- --maxWorkers=1 'AgentMemoryPanel.jsdom.test.tsx'` passed all 19 tests. ESLint passed for the changed source files with a local TypeScript 6 preload for typescript-eslint compatibility.
+
 ## 2026-12-19 — Refresh organization prompt history after saving (#1137)
 
 - Refresh organization prompt revisions after each successful save so the new revision is available to view and restore immediately.
