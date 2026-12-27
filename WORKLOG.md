@@ -4760,6 +4760,12 @@ D
 - Updated `docs/web-app-ux.md`, `app/notifications/page.jsdom.test.tsx`, `app/notifications/page.tsx`.
 - From `web`, `vitest run --maxWorkers=1 src/app/notifications/page.jsdom.test.tsx` passed all 22 tests. `git diff --check` passed.
 
+## 2026-12-19 — Preserve chat drafts during pending sends
+
+- Track edits made during a send, including retyping the same message. Clear only the submitted draft and the attachments included in that request. (#1123)
+- Updated `docs/web-app-ux.md`, `app/squads/[id]/agents/[agentId]/page.jsdom.test.tsx`, `app/squads/[id]/agents/[agentId]/page.tsx`.
+- From `web`, `vitest run --maxWorkers=1 src/app/squads/[id]/agents/[agentId]/page.jsdom.test.tsx` passed all 186 tests. `git diff --check` passed.
+
 ## 2026-12-19 — Refresh organization prompt history after saving (#1137)
 
 - Refresh organization prompt revisions after each successful save so the new revision is available to view and restore immediately.
