@@ -125,6 +125,8 @@ A squad has four tabs:
   result, history and the thread of its run.
   If an image fails to attach after task creation, **Retry attachment**
   resumes on the same task. Closing the dialog keeps the task.
+  Dropping a card on another card in the same column moves it to that
+  card's position. Agents pick up the first eligible To do task.
 - **Cost:** the squad's spend over time, by agent and model.
 - **Settings:** squad context, the board policy (leader capabilities per
   agent, daily reopen and unblock caps;

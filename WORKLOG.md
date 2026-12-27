@@ -4815,6 +4815,12 @@ D
 - Updated `resourceManifest.ts`, `ResourceRegistryPanel.tsx`, `ResourceRegistryPanel.jsdom.test.tsx`, `app/settings/resources/tools/[toolId]/page.tsx`, `app/settings/resources/tools/[toolId]/page.jsdom.test.tsx` and `docs/web-app-ux.md`.
 - In `web`, `npm test -- --maxWorkers=1 'src/app/settings/resources/tools/[toolId]/page.jsdom.test.tsx' 'ResourceRegistryPanel.jsdom.test.tsx'` passed all 34 tests. ESLint passed for the changed source files with a local TypeScript 6 preload for typescript-eslint compatibility.
 
+## 2026-12-19 — Persist the displayed task priority after a board drop
+
+- Use the displayed target position for both upward and downward moves. Ignore self-drops and serialize rapid saves within each column while allowing other columns to update. (#1133)
+- Updated `docs/web-app-ux.md`, `app/squads/[id]/board/page.tsx`, `app/squads/[id]/board/reorder.jsdom.test.tsx`.
+- From `web`, `vitest run --maxWorkers=1 src/app/squads/[id]/board` passed all 18 tests. `git diff --check` passed.
+
 ## 2026-12-19 — Refresh organization prompt history after saving (#1137)
 
 - Refresh organization prompt revisions after each successful save so the new revision is available to view and restore immediately.
