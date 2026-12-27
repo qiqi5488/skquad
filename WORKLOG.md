@@ -4754,6 +4754,12 @@ D
 - Updated `docs/web-app-ux.md`, `app/squads/[id]/board/page.jsdom.test.tsx`, `app/squads/[id]/board/page.tsx`.
 - From `web`, `vitest run --maxWorkers=1 src/app/squads/[id]/board` passed all 18 tests. `git diff --check` passed.
 
+## 2026-12-19 — Explain the scope of Delete all in filtered notifications
+
+- Describe hidden read notifications in the confirmation when Unread only is active. Keep the exact count in the unfiltered view. (#1122)
+- Updated `docs/web-app-ux.md`, `app/notifications/page.jsdom.test.tsx`, `app/notifications/page.tsx`.
+- From `web`, `vitest run --maxWorkers=1 src/app/notifications/page.jsdom.test.tsx` passed all 22 tests. `git diff --check` passed.
+
 ## 2026-12-19 — Refresh organization prompt history after saving (#1137)
 
 - Refresh organization prompt revisions after each successful save so the new revision is available to view and restore immediately.
