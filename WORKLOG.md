@@ -4797,6 +4797,12 @@ D
 - Updated `AgentMemoryPanel.tsx`, `AgentMemoryPanel.jsdom.test.tsx` and `docs/web-app-ux.md`.
 - In `web`, `npm test -- --maxWorkers=1 'AgentMemoryPanel.jsdom.test.tsx'` passed all 19 tests. ESLint passed for the changed source files with a local TypeScript 6 preload for typescript-eslint compatibility.
 
+## 2026-12-19 — Preserve unrelated board policy edits on save
+
+- Read the latest policy before saving and apply only locally edited fields and per-agent capabilities. Preserve inherited defaults and changes already saved in another tab. (#1130)
+- Updated `docs/web-app-ux.md`, `app/squads/[id]/settings/page.jsdom.test.tsx`, `app/squads/[id]/settings/page.tsx`.
+- From `web`, `vitest run --maxWorkers=1 src/app/squads/[id]/settings/page.jsdom.test.tsx` passed all 26 tests. `git diff --check` passed.
+
 ## 2026-12-19 — Refresh organization prompt history after saving (#1137)
 
 - Refresh organization prompt revisions after each successful save so the new revision is available to view and restore immediately.
