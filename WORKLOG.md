@@ -4772,6 +4772,13 @@ D
 - Updated `docs/web-app-ux.md`, `app/inbox/page.jsdom.test.tsx`, `app/inbox/page.tsx`, `lib/inboxGroups.ts`.
 - From `web`, `vitest run --maxWorkers=1 src/app/inbox/page.jsdom.test.tsx src/lib/inboxGroups.test.ts` passed all 60 tests. `git diff --check` passed.
 
+## 2026-12-19 — Wait for fresh grants before editing model access (#1129)
+
+- Manage models waits for a fresh grant list on every open and offers Retry if loading fails. Existing grants survive additions.
+- Updated the Settings page, `useApi`, both jsdom suites and `docs/web-app-ux.md`.
+- In `web`, `npm test -- --maxWorkers=1 src/app/settings/page.jsdom.test.tsx src/lib/useApi.jsdom.test.tsx` passed all 55 tests. `git diff --check` passed.
+- ESLint using a separate TypeScript 6 API found the same four existing warnings as the base revision. The parser rejects TypeScript 7.
+
 ## 2026-12-19 — Refresh organization prompt history after saving (#1137)
 
 - Refresh organization prompt revisions after each successful save so the new revision is available to view and restore immediately.
