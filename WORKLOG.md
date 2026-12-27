@@ -4785,6 +4785,12 @@ D
 - Updated `WorkspaceExplorer.tsx`, `WorkspaceExplorer.jsdom.test.tsx` and `docs/web-app-ux.md`.
 - In `web`, `npm test -- --maxWorkers=1 'WorkspaceExplorer.jsdom.test.tsx'` passed all 32 tests. ESLint passed for the changed source files with a local TypeScript 6 preload for typescript-eslint compatibility.
 
+## 2026-12-19 — Personal budget scope (#1127)
+
+- Use the owner’s spend and average daily rate this month for the personal budget card. The overall cost and projection still include shared squads.
+- Updated `web/src/lib/costs.ts`, `costCards.test.ts` and `docs/web-app-ux.md`.
+- In `web`, `npm test -- --maxWorkers=1 src/lib/costCards.test.ts src/lib/costs.test.ts src/app/costs/page.jsdom.test.tsx` passed all 38 tests. ESLint on changed files passed with the TypeScript 6 API because typescript-eslint rejects 7.0. `git diff --check` passed.
+
 ## 2026-12-19 — Refresh organization prompt history after saving (#1137)
 
 - Refresh organization prompt revisions after each successful save so the new revision is available to view and restore immediately.
