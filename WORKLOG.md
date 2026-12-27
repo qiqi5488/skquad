@@ -4748,6 +4748,12 @@ D
 - In `web`, `npm test -- --maxWorkers=1 src/components/AgentForm.jsdom.test.tsx src/app/agents/page.jsdom.test.tsx src/app/squads/[id]/page.jsdom.test.tsx` passed all 41 tests. `git diff --check` passed.
 - ESLint passed on the changed files using a separate TypeScript 6 API because the parser rejects TypeScript 7.
 
+## 2026-12-19 — Retry task attachments without creating another task
+
+- Keep the returned task ID after creation. Retry a failed upload on that task and reuse a successful upload if only the thread post failed. Closing the dialog refreshes the board. (#1121)
+- Updated `docs/web-app-ux.md`, `app/squads/[id]/board/page.jsdom.test.tsx`, `app/squads/[id]/board/page.tsx`.
+- From `web`, `vitest run --maxWorkers=1 src/app/squads/[id]/board` passed all 18 tests. `git diff --check` passed.
+
 ## 2026-12-19 — Refresh organization prompt history after saving (#1137)
 
 - Refresh organization prompt revisions after each successful save so the new revision is available to view and restore immediately.
