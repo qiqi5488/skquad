@@ -4766,6 +4766,12 @@ D
 - Updated `docs/web-app-ux.md`, `app/squads/[id]/agents/[agentId]/page.jsdom.test.tsx`, `app/squads/[id]/agents/[agentId]/page.tsx`.
 - From `web`, `vitest run --maxWorkers=1 src/app/squads/[id]/agents/[agentId]/page.jsdom.test.tsx` passed all 186 tests. `git diff --check` passed.
 
+## 2026-12-19 — Mark selected inbox messages as read across pages
+
+- Keep track of selected unread messages when paging. Prefer the latest visible read state when revisiting a page. (#1124)
+- Updated `docs/web-app-ux.md`, `app/inbox/page.jsdom.test.tsx`, `app/inbox/page.tsx`, `lib/inboxGroups.ts`.
+- From `web`, `vitest run --maxWorkers=1 src/app/inbox/page.jsdom.test.tsx src/lib/inboxGroups.test.ts` passed all 60 tests. `git diff --check` passed.
+
 ## 2026-12-19 — Refresh organization prompt history after saving (#1137)
 
 - Refresh organization prompt revisions after each successful save so the new revision is available to view and restore immediately.
