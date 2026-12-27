@@ -4779,6 +4779,12 @@ D
 - In `web`, `npm test -- --maxWorkers=1 src/app/settings/page.jsdom.test.tsx src/lib/useApi.jsdom.test.tsx` passed all 55 tests. `git diff --check` passed.
 - ESLint using a separate TypeScript 6 API found the same four existing warnings as the base revision. The parser rejects TypeScript 7.
 
+## 2026-12-19 — Keep workspace listings in sync with folder navigation (#1125)
+
+- Ignore stale listings, errors and wake-up retries. Refresh the current folder after file operations.
+- Updated `WorkspaceExplorer.tsx`, `WorkspaceExplorer.jsdom.test.tsx` and `docs/web-app-ux.md`.
+- In `web`, `npm test -- --maxWorkers=1 'WorkspaceExplorer.jsdom.test.tsx'` passed all 32 tests. ESLint passed for the changed source files with a local TypeScript 6 preload for typescript-eslint compatibility.
+
 ## 2026-12-19 — Refresh organization prompt history after saving (#1137)
 
 - Refresh organization prompt revisions after each successful save so the new revision is available to view and restore immediately.
