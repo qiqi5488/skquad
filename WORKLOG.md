@@ -5139,6 +5139,13 @@ D
 - Result: vet and tests pass. Both changed files are gofmt-clean. gofmt still flags serialization_test.go and storage_size_test.go, which were already unformatted on main. gocognit reports nothing over 15.
 - Next: PR, CI, review by Sherlock.
 
+## 2026-12-28 01:30 ACDT — terminal-service: build community.general from GitHub source (galaxy 503 outage)
+- Objective: Images runs 801-802 failed — `ansible-galaxy collection install community.general` hits galaxy.ansible.com, which is returning HTTP 503 (still down at fix time; verified with curl). Build must not depend on galaxy availability.
+- Files changed:
+  - terminal-service/Dockerfile: new throwaway `collection-src` stage (alpine+git) clones the community.general 13.5.0 tag's COMMIT (bbe4fa1a88a60db1000e18982849b4c54fa84fe0, content-addressed, immune to tag moves); ansible stage runs `ansible-galaxy collection build` on the source and installs the tarball with `--no-deps` (dependency resolution is what contacts galaxy; community.general has no external deps — ansible.builtin ships in ansible-core). No galaxy call remains at build time.
+- Commands: local `docker build` of the full image (green); image checks: `ansible-galaxy collection list` shows community.general 13.5.0, zypper modules present, MANIFEST.json present. Note: `collection install` without `--no-deps` still contacts galaxy ("Process install dependency map") — caught locally.
+- Result: image builds with galaxy fully down. Runtime layers unchanged (venv + collections copied as before).
+- Next: CI (both arches), review, merge; then a green Images run.
 ## 2026-12-28 01:49 ACDT — S-520 Web: Ethan0007's bug fixes #1142–#1160 in one merge (Claude Code)
 
 - Merged 18 of Ethan0007's web bug-fix PRs unchanged: #1142–#1150, #1152–#1160 (issues #1120–#1136, #1140, #1141). Resolved only WORKLOG.md and docs/web-app-ux.md conflicts, keeping both sides.
